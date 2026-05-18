@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Контакты</h1>
+
+<div id="map" style="width: 100%; height: 400px;"></div>
+
+<script src="https://api-maps.yandex.ru/2.1/?apikey=14806224-60c7-439b-ac25-fb649ab11eb9&lang=ru_RU" type="text/javascript"></script>
+
+<script type="text/javascript">
+    // Ждём загрузки API и DOM-дерева
+    ymaps.ready(init);
+    
+    function init(){
+        // Создаём карту
+        var myMap = new ymaps.Map("map", {
+            center: [55.789026, 49.174937], // Координаты: [широта, долгота]
+            zoom: 10,
+            controls: ['zoomControl', 'fullscreenControl']
+        });
+        
+        // Добавляем метку
+        var myPlacemark = new ymaps.Placemark([55.789026, 49.174937], {
+            hintContent: 'Наш офис',
+            balloonContent: 'Код Галактики — Казань'
+        }, {
+            preset: 'islands#redCircleDotIcon'
+        });
+        
+        myMap.geoObjects.add(myPlacemark);
+    }
+</script>
+{% endblock %}

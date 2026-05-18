@@ -1,0 +1,9 @@
+<h1>Яндекс GPT</h1>
+
+<form method="post">
+  {% csrf_token %}
+  <input type="text" name="prompt" placeholder="Напиши вопрос">
+  <button type="submit">Отправить</button>
+</form>
+
+<p>Ответ: {{ answer }}</p>

@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="gpt-container" style="max-width: 800px; margin: 0 auto; padding: 20px;">
+    <h1 style="margin-bottom: 20px;"> ИИ-помощник по играм</h1>
+    <p style="color: #666; margin-bottom: 30px;">
+        Powered by YandexGPT
+    </p>
+
+    <form method="post" class="gpt-form" style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+        {% csrf_token %}
+        
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">
+                {{ form.system_prompt.label }}
+            </label>
+            {{ form.system_prompt }}
+            {% if form.system_prompt.errors %}
+                <div style="color: red; font-size: 12px;">{{ form.system_prompt.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">
+                {{ form.query.label }}
+            </label>
+            {{ form.query }}
+            {% if form.query.errors %}
+                <div style="color: red; font-size: 12px;">{{ form.query.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <button type="submit" class="btn-submit" style="
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        ">
+             Получить ответ
+        </button>
+    </form>
+
+    {% if response %}
+    <div class="gpt-response" style="
+        background: #e8f5e9;
+        padding: 20px;
+        border-left: 4px solid #4caf50;
+        border-radius: 4px;
+        margin-top: 20px;
+    ">
+        <h3 style="margin-top: 0; color: #2e7d32;">💬 Ответ ИИ:</h3>
+        <div style="line-height: 1.6;">
+            {{ response|linebreaks }}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="alert alert-danger" style="
+        background: #ffebee;
+        color: #c62828;
+        padding: 15px;
+        border-radius: 4px;
+        margin-top: 20px;
+    ">
+        {{ error }}
+    </div>
+    {% endif %}
+</div>
+
+<script>
+// Индикатор загрузки
+document.querySelector('.gpt-form').addEventListener('submit', function() {
+    const btn = this.querySelector('.btn-submit');
+    btn.disabled = true;
+    btn.textContent = ' Думаю...';
+    btn.style.background = '#6c757d';
+});
+</script>
+{% endblock %}
